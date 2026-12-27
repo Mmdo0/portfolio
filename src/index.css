@@ -23,16 +23,34 @@
 }
 
 @layer base {
-  html {
+html {
     background-color: #090B0E;
     color: #F3F6FA;
     font-family: var(--font-sans);
-    font-size: 15px;
+    font-size: 16px;
     scroll-behavior: smooth;
     overflow-x: clip;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (min-width: 1280px) {
+    html {
+      zoom: 1.08;
+    }
+  }
+
+  @media (min-width: 1536px) {
+    html {
+      zoom: 1.15;
+    }
+  }
+
+  @media (min-width: 2000px) {
+    html {
+      zoom: 1.28;
+    }
   }
 
   body {

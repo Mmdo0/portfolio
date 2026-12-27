@@ -31,11 +31,11 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative scroll-mt-24 min-h-[calc(100vh-0.5rem)] flex flex-col justify-center pt-32 pb-20 sm:pt-36 sm:pb-24 lg:pt-28 lg:pb-20 px-4 sm:px-6"
+      className="relative scroll-mt-24 flex flex-col justify-start pt-28 pb-20 sm:pt-32 sm:pb-24 lg:pt-78 lg:pb-24 px-4 sm:px-6"
     >
       <div className="max-w-5xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-8">
         {/* Start side: Centered Hero Copy & CTAs */}
-        <div className="lg:col-span-6 text-start space-y-5 pt-4 lg:pt-6">
+        <div className="lg:col-span-6 text-start space-y-5">
           <motion.div
             {...reveal(0)}
             className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-navy-surface/90 border border-primary-glow/30"
