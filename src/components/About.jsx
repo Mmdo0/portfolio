@@ -28,7 +28,11 @@ export default function About() {
                 </p>
               </div>
 
-              <div className="lg:col-span-5">
+              <div
+                onContextMenu={(e) => e.preventDefault()}
+                onDragStart={(e) => e.preventDefault()}
+                className="lg:col-span-5 select-none [&_img]:pointer-events-none [&_img]:select-none"
+              >
                 <AboutVisual />
               </div>
             </div>
