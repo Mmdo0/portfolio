@@ -1,91 +1,40 @@
 import { useTranslation } from 'react-i18next'
-import { motion } from 'framer-motion'
 import projects from '../data/projects'
 import ProjectCard from './ProjectCard'
-
-const dummyProjects = [
-  {
-    id: 'soon-1',
-    title: 'Dashboard UI',
-    description: 'Admin panel with dark mode and interactive charts.',
-    tech: ['React', 'Tailwind', 'Chart.js'],
-  },
-  {
-    id: 'soon-2',
-    title: 'API Integration',
-    description: 'Real-time data syncing and RESTful API design.',
-    tech: ['Node.js', 'Express', 'MongoDB'],
-  },
-]
+import Reveal from './ui/Reveal'
 
 export default function PortfolioDev() {
-  const { t, i18n } = useTranslation()
-  const lang = i18n.language?.startsWith('fa') ? 'fa' : 'en'
+  const { t } = useTranslation()
 
   return (
-    <section id="dev" className="py-4">
-      <div className="max-w-6xl mx-auto">
-        <motion.h2
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
-          className="text-3xl sm:text-4xl font-bold text-center mb-12 text-white"
-        >
-          {t('portfolio_dev.title')}
-        </motion.h2>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* پروژه‌های واقعی */}
-          {projects.map((project, index) => {
-            const localizedProject = {
-              ...project,
-              title: typeof project.title === 'object' ? project.title[lang] : project.title,
-              description:
-                typeof project.description === 'object'
-                  ? project.description[lang]
-                  : project.description,
-            }
-
-            return (
-              <ProjectCard
-                key={project.id}
-                project={localizedProject}
-                index={index}
-                gameMode={Boolean(project.isGame)}
+    <section id="dev" className="scroll-mt-24 py-12 sm:py-16 px-4 sm:px-6">
+      <div className="max-w-5xl mx-auto space-y-6">
+        <Reveal>
+          <div className="space-y-2">
+            <p className="text-xs font-semibold text-primary-glow tracking-wide">
+              {t('separator.text')}
+            </p>
+            <div className="flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                className="w-2 h-2 rotate-45 rounded-[1px] bg-primary-glow shadow-[0_0_10px_#7AB8FF] shrink-0"
               />
-            )
-          })}
+              <h2 className="text-xl sm:text-2xl font-extrabold text-text-main">
+                {t('portfolio_dev.title')}
+              </h2>
+              <span
+                aria-hidden="true"
+                className="hidden sm:block flex-1 h-[1px] bg-gradient-to-r from-primary-glow/30 via-white/10 to-transparent"
+              />
+            </div>
+          </div>
+        </Reveal>
 
-          {/* کارت‌های «به‌زودی» */}
-          {dummyProjects.map((dummy, idx) => (
-            <motion.div
-              key={dummy.id}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: (projects.length + idx) * 0.05 }}
-              className="relative glass rounded-xl p-6 backdrop-blur-md border border-white/5 hover:border-secondary/20 transition-all overflow-hidden"
-            >
-              <div className="opacity-20 blur-[3px] select-none pointer-events-none">
-                <h3 className="text-xl font-semibold text-white mb-2">{dummy.title}</h3>
-                <p className="text-gray-400 text-sm mb-4">{dummy.description}</p>
-                <div className="flex flex-wrap gap-2">
-                  {dummy.tech.map((tech) => (
-                    <span
-                      key={tech}
-                      className="text-xs px-2.5 py-0.5 bg-white/5 rounded-full text-gray-300"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div className="absolute inset-0 flex items-center justify-center">
-                <p className="text-3xl sm:text-4xl font-black text-white/60 tracking-widest select-none">
-                  {t('portfolio_dev.coming_soon')}
-                </p>
-              </div>
-            </motion.div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+          {projects.map((project, idx) => (
+            <Reveal key={project.id} delay={idx * 0.08} className="h-full">
+              <ProjectCard project={project} />
+            </Reveal>
           ))}
         </div>
       </div>

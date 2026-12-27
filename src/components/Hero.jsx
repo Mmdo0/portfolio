@@ -1,95 +1,132 @@
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { ArrowDown, Film } from 'lucide-react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { ArrowDown, Film, Mail } from 'lucide-react'
+import GlowButton from './ui/GlowButton'
+import HeroScene3D from './HeroScene3D'
 
 export default function Hero() {
   const { t } = useTranslation()
+  const prefersReducedMotion = useReducedMotion()
 
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: { staggerChildren: 0.15, delayChildren: 0.2 },
-    },
-  }
-
-  const item = {
-    hidden: { y: 40, opacity: 0 },
-    show: { y: 0, opacity: 1, transition: { type: 'spring', stiffness: 120, damping: 14 } },
-  }
-
-  // اسکرول نرم به بخش پروژه‌های برنامه‌نویسی
-  const scrollToDev = (e) => {
-    e.preventDefault()
-    const devSection = document.getElementById('dev')
-    if (devSection) {
-      devSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id)
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
   }
 
+  const reveal = (delay = 0) =>
+    prefersReducedMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 16 },
+          animate: { opacity: 1, y: 0 },
+          transition: {
+            duration: 0.62,
+            delay,
+            ease: [0.22, 1, 0.36, 1],
+          },
+        }
+
   return (
-    <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="max-w-4xl mx-auto px-4 text-center z-10"
-      >
-        <motion.p variants={item} className="text-lg sm:text-xl text-secondary font-medium mb-4">
-          {t('hero.greeting')}
-        </motion.p>
-        <motion.h1
-          variants={item}
-          className="text-5xl sm:text-7xl lg:text-8xl font-black mb-6 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent"
-        >
-          {t('hero.name')}
-        </motion.h1>
-        <motion.h2 variants={item} className="text-xl sm:text-2xl lg:text-3xl font-medium text-gray-300 mb-8">
-          {t('hero.title')}
-        </motion.h2>
-        <motion.p variants={item} className="text-gray-400 max-w-2xl mx-auto mb-4 text-lg">
-          {t('hero.subtitle')}
-        </motion.p>
-
-        {/* خط رنگی جدید */}
-        <motion.p variants={item} className="text-lg font-medium mb-12">
-          <span className="text-accent"> &lt; </span>
-          <span className="text-white">Code</span>
-          <span className="text-secondary"> &amp; </span>
-          <span className="text-white">Motion</span>
-          <span className="text-accent"> /&gt; </span>
-        </motion.p>
-
-        <motion.div variants={item} className="flex flex-col sm:flex-row justify-center gap-4">
-          {/* دکمه اسکرول نرم به پروژه‌های برنامه‌نویسی */}
-          <a
-            href="#dev"
-            onClick={scrollToDev}
-            className="px-8 py-3.5 bg-gradient-to-r from-accent to-secondary text-white font-semibold rounded-full transition-all transform hover:scale-105 shadow-lg shadow-secondary/20"
+    <section
+      id="home"
+      className="relative scroll-mt-24 min-h-[calc(100vh-0.5rem)] flex flex-col justify-center pt-32 pb-20 sm:pt-36 sm:pb-24 lg:pt-28 lg:pb-20 px-4 sm:px-6"
+    >
+      <div className="max-w-5xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-8">
+        {/* Start side: Centered Hero Copy & CTAs */}
+        <div className="lg:col-span-6 text-start space-y-5 pt-4 lg:pt-6">
+          <motion.div
+            {...reveal(0)}
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-navy-surface/90 border border-primary-glow/30"
           >
-            {t('hero.cta_work')}
-          </a>
+            <span
+              aria-hidden="true"
+              className="w-1.5 h-1.5 rounded-full bg-primary-glow animate-glow-breathe"
+            />
+            <span
+              dir="ltr"
+              className="font-mono text-[11px] sm:text-xs font-semibold tracking-tight text-text-body"
+            >
+              <span className="text-accent-code">&lt;Code</span>{' '}
+              <span className="text-text-muted">&amp;</span>{' '}
+              <span className="text-text-main">Motion /&gt;</span>
+            </span>
+          </motion.div>
 
-          {/* دکمه رفتن به صفحه ادیت و موشن */}
-          <Link
-            to="/video"
-            className="px-8 py-3.5 border border-secondary/40 hover:bg-secondary/10 text-secondary font-semibold rounded-full transition-all flex items-center justify-center gap-2 hover:scale-105 shadow-lg shadow-secondary/5"
-          >
-            <Film size={18} />
-            {t('hero.cta_video')}
-          </Link>
+          <motion.div {...reveal(0.08)} className="space-y-2.5">
+            <p className="text-sm sm:text-base text-text-muted font-medium">
+              {t('hero.greeting')}
+            </p>
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-text-main leading-[1.18]">
+              {t('hero.name')}
+            </h1>
+            <p className="text-base sm:text-[17px] font-semibold text-primary-glow leading-snug pt-0.5">
+              {t('hero.title')}
+            </p>
+          </motion.div>
 
-          {/* دکمه تماس با من */}
-          <a
-            href="#contact"
-            className="px-8 py-3.5 border border-white/20 hover:border-secondary hover:text-secondary rounded-full font-semibold transition-all flex items-center justify-center gap-2 group"
+          <motion.p
+            {...reveal(0.16)}
+            className="text-sm sm:text-[15px] text-text-body leading-[1.9] max-w-lg"
           >
-            {t('hero.cta_contact')}
-            <ArrowDown size={18} className="group-hover:translate-y-1 transition-transform" />
-          </a>
+            {t('hero.subtitle')}
+          </motion.p>
+
+          <motion.div
+            {...reveal(0.24)}
+            className="flex flex-wrap items-center gap-2.5 pt-2"
+          >
+            <div className="relative">
+              <span
+                aria-hidden="true"
+                className="animate-glow-breathe pointer-events-none absolute -inset-1 rounded-2xl bg-primary-glow/35 blur-md"
+              />
+              <GlowButton
+                variant="primary"
+                onClick={() => scrollToSection('dev')}
+                className="relative"
+              >
+                <span>{t('hero.cta_work')}</span>
+                <ArrowDown size={15} aria-hidden="true" />
+              </GlowButton>
+            </div>
+
+            <GlowButton variant="motion" to="/video">
+              <Film size={15} aria-hidden="true" />
+              <span>{t('hero.cta_video')}</span>
+            </GlowButton>
+
+            <GlowButton
+              variant="secondary"
+              onClick={() => scrollToSection('contact')}
+            >
+              <Mail size={15} aria-hidden="true" />
+              <span>{t('hero.cta_contact')}</span>
+            </GlowButton>
+          </motion.div>
+        </div>
+
+        {/* End side: Always-Alive, Zero-Blur 3D Studio Composition */}
+        <motion.div {...reveal(0.14)} className="lg:col-span-6">
+          <HeroScene3D />
         </motion.div>
-      </motion.div>
+      </div>
+
+      {/* Bottom scroll cue with mouse icon & "اسکرول کنید" / "Scroll Down" */}
+      <button
+        type="button"
+        onClick={() => scrollToSection('what-i-do')}
+        aria-label={t('hero.scroll_down')}
+        className="hidden sm:inline-flex items-center gap-2.5 absolute bottom-6 left-1/2 -translate-x-1/2 text-text-muted/80 hover:text-primary-glow transition-colors cursor-pointer group"
+      >
+        <span className="w-5 h-8 rounded-full border border-white/25 group-hover:border-primary-glow/70 flex items-start justify-center p-1 transition-colors">
+          <span className="animate-scroll-cue w-1 h-2 rounded-full bg-primary-glow" />
+        </span>
+        <span className="text-[11px] font-medium tracking-wide">
+          {t('hero.scroll_down')}
+        </span>
+      </button>
     </section>
   )
 }

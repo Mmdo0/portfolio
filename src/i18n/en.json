@@ -5,11 +5,9 @@
     "skills": "Skills",
     "portfolio_dev": "Dev Projects",
     "portfolio_video": "Video Editing",
-    "contact": "Contact"
-  },
-  "language": {
-    "fa": "فارسی",
-    "en": "English"
+    "contact": "Contact",
+    "menu_open": "Open menu",
+    "menu_close": "Close menu"
   },
   "hero": {
     "greeting": "Hi, I'm",
@@ -18,7 +16,15 @@
     "subtitle": "I create immersive digital experiences by combining modern web development with cinematic motion design. Focused on performance, precision, and visual storytelling.",
     "cta_work": "View My Work",
     "cta_contact": "Get In Touch",
-    "cta_video": "Motion Graphics"
+    "cta_video": "Motion Graphics",
+    "scroll_down": "Scroll Down"
+  },
+  "what_i_do": {
+    "title": "What I Do",
+    "dev_title": "Front-End Development",
+    "dev_desc": "Building modern, responsive, and fast websites with React & Tailwind. Turning ideas into clean code.",
+    "video_title": "Video Editing & Motion",
+    "video_desc": "Telling visual stories with After Effects & Premiere. Professional editing, color grading, and motion graphics."
   },
   "about": {
     "title": "About Me",
@@ -43,54 +49,51 @@
       "Git"
     ]
   },
-  "portfolio_video": {
-    "title": "Video Editing & Motion Graphics",
-    "play": "Play"
+  "separator": {
+    "text": "✦ Featured Projects ✦"
   },
   "portfolio_dev": {
     "title": "Web Development Projects",
     "live_demo": "Live Demo",
     "coming_soon": "Coming Soon"
   },
-"contact": {
-  "title": "Contact",
-  "email": "Email",
-  "telegram": "Telegram",
-  "instagram": "Instagram",
-  "form_name": "Name",
-  "form_email": "Email",
-  "form_message": "Message",
-  "form_send": "Send Message",
-  "form_sending": "Sending...",
-  "error_name": "Please enter your name",
-  "error_email": "Please enter your email",
-  "error_email_invalid": "Invalid email address",
-  "error_message": "Please write your message",
-  "success": "Message sent successfully",
-  "copied": "Copied"
-},
-"categories": {
-  "all": "All",
-  "motion-ads": "Motion & Ads",
-  "instagram": "Instagram",
-  "youtube": "YouTube",
-  "blender": "Blender"
-},
-    "what_i_do": {
-    "title": "What I Do",
-    "dev_title": "Front-End Development",
-    "dev_desc": "Building modern, responsive, and fast websites with React & Tailwind. Turning ideas into clean code.",
-    "video_title": "Video Editing & Motion",
-    "video_desc": "Telling visual stories with After Effects & Premiere. Professional editing, color grading, and motion graphics."
-  },
-  "separator": {
-    "text": "✦ Featured Projects ✦"
-  },
-  "footer": {
-    "copyright": "© 2025 Mohammad Shakeri. All rights reserved.",
-    "download_cv": "Download CV"
+  "portfolio_video": {
+    "title": "Video Editing & Motion Graphics",
+    "play": "Play",
+    "close": "Close video",
+    "empty": "No videos found in this category."
   },
   "videoPage": {
     "subtitle": "A selection of motion graphics and video editing projects crafted with attention to detail, cinematic pacing, and purposeful storytelling."
+  },
+  "categories": {
+    "all": "All",
+    "motion-ads": "Motion & Ads",
+    "instagram": "Instagram",
+    "youtube": "YouTube",
+    "blender": "Blender"
+  },
+  "contact": {
+    "title": "Contact",
+    "email": "Email",
+    "telegram": "Telegram",
+    "instagram": "Instagram",
+    "form_name": "Name",
+    "form_email": "Email",
+    "form_message": "Message",
+    "form_send": "Send Message",
+    "form_sending": "Sending...",
+    "error_name": "Please enter your name",
+    "error_email": "Please enter your email",
+    "error_email_invalid": "Invalid email address",
+    "error_message": "Please write your message",
+    "error_submit": "Could not send your message. Please try again or reach out via email or Telegram.",
+    "error_config": "The contact form endpoint is not configured in .env yet. Please reach out via email or Telegram.",
+    "success": "Message sent successfully",
+    "copied": "Copied"
+  },
+  "footer": {
+    "copyright": "© {{year}} Mohammad Shakeri. All rights reserved.",
+    "download_cv": "Download CV"
   }
 }

@@ -1,105 +1,81 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { motion } from 'framer-motion'
 import { Code2, Film } from 'lucide-react'
-
-function SpinningGlow({ colors, isActive }) {
-  return (
-    <motion.div
-      animate={{ rotate: isActive ? 360 : 0, opacity: isActive ? 0.4 : 0 }}
-      transition={{ rotate: { repeat: Infinity, duration: 10, ease: 'linear' }, opacity: { duration: 0.2 } }}
-      className="absolute inset-0 rounded-full blur-xl"
-      style={{ background: `conic-gradient(from 0deg, ${colors.join(', ')})` }}
-    />
-  )
-}
+import TiltCard from './ui/TiltCard'
+import Reveal from './ui/Reveal'
+import { DevCraftVisual, MotionCraftVisual } from './visuals/WhatIDoVisuals'
 
 export default function WhatIDo() {
   const { t } = useTranslation()
-  const [hoverDev, setHoverDev] = useState(false)
-  const [hoverVideo, setHoverVideo] = useState(false)
 
-  const cardVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: (i) => ({
-      opacity: 1,
-      y: 0,
-      transition: { type: 'spring', stiffness: 100, delay: i * 0.1 },
-    }),
-  }
+  const cards = [
+    {
+      key: 'code',
+      accent: 'code',
+      icon: Code2,
+      visual: DevCraftVisual,
+      title: t('what_i_do.dev_title'),
+      desc: t('what_i_do.dev_desc'),
+    },
+    {
+      key: 'motion',
+      accent: 'motion',
+      icon: Film,
+      visual: MotionCraftVisual,
+      title: t('what_i_do.video_title'),
+      desc: t('what_i_do.video_desc'),
+    },
+  ]
 
   return (
-    <section className="py-20 px-4">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-50px' }}
-        className="max-w-5xl mx-auto"
-      >
-        <h2 className="text-3xl sm:text-4xl font-bold text-center text-white mb-16">
-          {t('what_i_do.title')}
-        </h2>
+    <section
+      id="what-i-do"
+      className="scroll-mt-24 py-12 sm:py-16 px-4 sm:px-6"
+    >
+      <div className="max-w-5xl mx-auto space-y-6">
+        <Reveal>
+          <div className="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              className="w-2 h-2 rotate-45 rounded-[1px] bg-primary-glow shadow-[0_0_10px_#7AB8FF] shrink-0"
+            />
+            <h2 className="text-xl sm:text-2xl font-extrabold text-text-main">
+              {t('what_i_do.title')}
+            </h2>
+            <span
+              aria-hidden="true"
+              className="hidden sm:block flex-1 h-[1px] bg-gradient-to-r from-primary-glow/30 via-white/10 to-transparent"
+            />
+          </div>
+        </Reveal>
 
-        <div className="grid md:grid-cols-2 gap-8">
-          {/* Front-End */}
-          <motion.div
-            custom={0}
-            variants={cardVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            whileHover={{ y: -6 }}
-            onMouseEnter={() => setHoverDev(true)}
-            onMouseLeave={() => setHoverDev(false)}
-            className="glass rounded-2xl p-8 flex flex-col items-center text-center transition-all duration-200 hover:border-secondary/50 hover:shadow-lg hover:shadow-secondary/10"
-          >
-            <div className="relative mb-8 w-24 h-24 flex items-center justify-center">
-              <SpinningGlow colors={['#06b6d4', '#8b5cf6', '#ec4899']} isActive={hoverDev} />
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                className="relative w-16 h-16 rounded-xl bg-secondary/20 flex items-center justify-center backdrop-blur-sm border border-white/10"
-              >
-                <Code2 size={32} className="text-secondary" />
-              </motion.div>
-            </div>
-            <h3 className="text-xl font-semibold text-white mb-3">
-              {t('what_i_do.dev_title')}
-            </h3>
-            <p className="text-gray-400 leading-relaxed max-w-xs">
-              {t('what_i_do.dev_desc')}
-            </p>
-          </motion.div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+          {cards.map((card, idx) => {
+            const Icon = card.icon
+            const Visual = card.visual
+            return (
+              <Reveal key={card.key} delay={idx * 0.08} className="h-full">
+                <TiltCard accent={card.accent} contentClassName="p-5 sm:p-6">
+                  <Visual />
 
-          {/* Video */}
-          <motion.div
-            custom={1}
-            variants={cardVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            whileHover={{ y: -6 }}
-            onMouseEnter={() => setHoverVideo(true)}
-            onMouseLeave={() => setHoverVideo(false)}
-            className="glass rounded-2xl p-8 flex flex-col items-center text-center transition-all duration-200 hover:border-accent/50 hover:shadow-lg hover:shadow-accent/10"
-          >
-            <div className="relative mb-8 w-24 h-24 flex items-center justify-center">
-              <SpinningGlow colors={['#8b5cf6', '#ec4899', '#06b6d4']} isActive={hoverVideo} />
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                className="relative w-16 h-16 rounded-xl bg-accent/20 flex items-center justify-center backdrop-blur-sm border border-white/10"
-              >
-                <Film size={32} className="text-accent" />
-              </motion.div>
-            </div>
-            <h3 className="text-xl font-semibold text-white mb-3">
-              {t('what_i_do.video_title')}
-            </h3>
-            <p className="text-gray-400 leading-relaxed max-w-xs">
-              {t('what_i_do.video_desc')}
-            </p>
-          </motion.div>
+                  <div className="flex items-center gap-3 mb-2.5 transition-transform duration-300 group-hover:-translate-y-0.5">
+                    <div className="w-9 h-9 rounded-xl bg-primary-glow/12 border border-primary-glow/35 text-primary-glow flex items-center justify-center shrink-0">
+                      <Icon size={18} aria-hidden="true" />
+                    </div>
+
+                    <h3 className="text-base sm:text-lg font-extrabold text-text-main line-clamp-2">
+                      {card.title}
+                    </h3>
+                  </div>
+
+                  <p className="text-text-body leading-[1.85] text-sm">
+                    {card.desc}
+                  </p>
+                </TiltCard>
+              </Reveal>
+            )
+          })}
         </div>
-      </motion.div>
+      </div>
     </section>
   )
 }

@@ -1,17 +1,21 @@
 import { Outlet } from 'react-router-dom'
+import AnimatedBackground from './components/AnimatedBackground'
+import ScrollProgressBar from './components/ui/ScrollProgressBar'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-import AnimatedBackground from './components/AnimatedBackground'
 
-export default function Layout({ toggleLanguage, currentLang }) {
+export default function Layout({ currentLang, onChangeLang }) {
   return (
-    <>
+    <div className="relative isolate min-h-screen flex flex-col overflow-x-clip">
       <AnimatedBackground />
-      <Navbar toggleLanguage={toggleLanguage} currentLang={currentLang} />
-      <main className="relative z-10 min-h-screen pt-16">
+      <ScrollProgressBar />
+      <Navbar currentLang={currentLang} onChangeLang={onChangeLang} />
+      <main className="relative z-10 flex-1">
         <Outlet />
       </main>
-      <Footer />
-    </>
+      <div className="relative z-10">
+        <Footer />
+      </div>
+    </div>
   )
 }

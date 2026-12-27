@@ -1,7 +1,7 @@
 {
-  "name": "portfolio",
+  "name": "mmds-portfolio",
   "private": true,
-  "version": "0.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,12 +10,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.2.5",
+    "@fontsource/sora": "^5.2.5",
+    "@fontsource/vazirmatn": "^5.2.5",
     "@tailwindcss/vite": "^4.3.2",
-    "autoprefixer": "^10.5.2",
     "framer-motion": "^12.42.2",
     "i18next": "^26.3.4",
     "lucide-react": "^1.23.0",
-    "postcss": "^8.5.16",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-i18next": "^17.0.8",
